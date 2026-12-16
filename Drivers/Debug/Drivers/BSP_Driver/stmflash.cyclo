@@ -1,0 +1,5 @@
+../Drivers/BSP_Driver/stmflash.c:5:10:stmflash_read_halfword	1
+../Drivers/BSP_Driver/stmflash.c:11:6:stmflash_read	2
+../Drivers/BSP_Driver/stmflash.c:23:6:stmflash_write_nocheck	2
+../Drivers/BSP_Driver/stmflash.c:34:6:stmflash_write	10
+../Drivers/BSP_Driver/stmflash.c:114:6:test_write	1

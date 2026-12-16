@@ -1,0 +1,4 @@
+../Drivers/BSP_Driver/delay.c:5:6:delay_init	16	static
+../Drivers/BSP_Driver/delay.c:11:6:delay_us	40	static
+../Drivers/BSP_Driver/delay.c:42:6:delay_ms	16	static
+../Drivers/BSP_Driver/delay.c:47:6:HAL_Delay	16	static

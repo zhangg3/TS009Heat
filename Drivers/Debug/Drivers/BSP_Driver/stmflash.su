@@ -1,0 +1,5 @@
+../Drivers/BSP_Driver/stmflash.c:5:10:stmflash_read_halfword	16	static
+../Drivers/BSP_Driver/stmflash.c:11:6:stmflash_read	40	static
+../Drivers/BSP_Driver/stmflash.c:23:6:stmflash_write_nocheck	40	static
+../Drivers/BSP_Driver/stmflash.c:34:6:stmflash_write	64	static
+../Drivers/BSP_Driver/stmflash.c:114:6:test_write	16	static

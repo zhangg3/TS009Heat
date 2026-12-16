@@ -1,0 +1,11 @@
+../Drivers/APP/Screen/ScreenOtherFunc.c:3:6:NotifyScreen	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:9:6:NotifyTouchXY	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:14:6:NotifyProgress	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:19:6:NotifySlider	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:24:6:NotifyMeter	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:29:6:NotifyMenu	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:34:6:NotifySelector	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:39:6:NotifyTimer	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:44:6:NotifyReadFlash	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:49:6:NotifyWriteFlash	16	static
+../Drivers/APP/Screen/ScreenOtherFunc.c:54:6:NotifyReadRTC	16	static

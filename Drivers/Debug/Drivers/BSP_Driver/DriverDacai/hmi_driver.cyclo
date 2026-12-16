@@ -1,0 +1,17 @@
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:62:6:DelayMS	3
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:70:6:SendStrings	2
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:79:6:SendNU8	2
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:88:6:SendNU16	2
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:98:6:SetTextInt32	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:111:6:SetTextFloat	3
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:134:6:SetTextValue	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:144:6:SetScreen	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:152:6:SetSubScreen	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:166:6:Record_Add	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:179:6:Record_SetOffset	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:189:6:Record_Clear	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:198:6:Record_Delete	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:216:6:AnimationPlayFrame	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:226:6:Clear_quxian	1
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:235:6:Write_quxian_Color	11
+../Drivers/BSP_Driver/DriverDacai/hmi_driver.c:318:6:SetButtonValue	1

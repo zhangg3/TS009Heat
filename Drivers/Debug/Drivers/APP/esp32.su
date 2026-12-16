@@ -1,0 +1,11 @@
+../Drivers/APP/esp32.c:33:6:esp32_queue_reset	4	static
+../Drivers/APP/esp32.c:42:6:esp32_queue_push	24	static
+../Drivers/APP/esp32.c:53:6:esp32_queue_pop	16	static
+../Drivers/APP/esp32.c:64:13:esp32_queue_size	4	static
+../Drivers/APP/esp32.c:70:10:get_current_time_ms	4	static
+../Drivers/APP/esp32.c:75:13:esp32_queue_find_cmd	32	static
+../Drivers/APP/esp32.c:114:9:sum_low_8bits	24	static
+../Drivers/APP/esp32.c:127:13:esp32_queue_find_cmd1	24	static
+../Drivers/APP/esp32.c:181:6:stm32_to_esp32_data	24	static
+../Drivers/APP/esp32.c:202:6:esp32_to_stm32_data_process	16	static
+../Drivers/APP/esp32.c:287:6:esp32_to_stm32_data_check	8	static

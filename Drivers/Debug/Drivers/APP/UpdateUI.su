@@ -1,0 +1,4 @@
+../Drivers/APP/UpdateUI.c:15:6:MyTimer4PeriodElapsedCallback	4	static
+../Drivers/APP/UpdateUI.c:47:6:timer	8	static
+../Drivers/APP/UpdateUI.c:74:6:UpdateUI	16	static
+../Drivers/APP/UpdateUI.c:100:6:PT100HeatingPID	8	static
