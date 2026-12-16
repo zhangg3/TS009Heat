@@ -29,6 +29,7 @@ enum Test1Type
 enum ScreenIDType
 {
     MainTestID,                // 0  实验界面
+    CollcetPopup_ScreenID,     //采集弹窗
     BluetoothConfigID,         // 1  蓝牙配置界面
     BluetoothTransferringID,   // 2  蓝牙传输中弹窗
     BluetoothTransferFinishID, // 3  蓝牙传输完成弹窗
