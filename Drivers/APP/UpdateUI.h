@@ -9,9 +9,10 @@
 extern uint8_t time50ms, erroTime, fanBit, fan1State, fan2State, fan3State, fan4State;
 extern uint8_t CanPt100ReturnTime, CanLctReturnTime, CanPrsReturnTime;
 extern float displacement, airPrs, tmpt, airPrsVolt, setOutputValue, outputValue, power[5];
+extern float lastLocation;
 extern float PT100SetTmpt;
 extern float remainVolume, filmTmpt;
-extern int16_t test1Count, test1Group, test1CountArray[3];
+
 
 void MyTimer4PeriodElapsedCallback();
 void MyTimer3PeriodElapsedCallback();

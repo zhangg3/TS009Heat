@@ -1,4 +1,5 @@
 #include "Screen.h"
+#include "TS009_Exeperiment.h"
 uint16 currentScreen, lastScreen = StartupID;
 void NotifyScreen(uint16 screen_id)
 {
@@ -25,6 +26,7 @@ void NotifyMeter(uint16 screen_id, uint16 control_id, uint32 value)
 
 void NotifyMenu(uint16 screen_id, uint16 control_id, uint8 item, uint8 state)
 {
+  TS009Exp_NotifyMenu(screen_id,control_id,item,state);
 }
 
 void NotifySelector(uint16 screen_id, uint16 control_id, uint8 item)

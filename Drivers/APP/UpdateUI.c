@@ -3,12 +3,14 @@
 #include "delay.h"
 #include "can.h"
 #include "ScreenHeader.h"
+#include "TS009_Exeperiment.h"
 
 uint8_t time1ms = 0, time50ms = 0, time200ms = 0, time1S = 0, time50ms2, time100ms, time50ms10, time500ms;
-uint8_t CanPt100ReturnTime = 3, CanLctReturnTime = 3, CanPrsReturnTime=3;
+uint8_t CanPt100ReturnTime = 3, CanLctReturnTime = 3, CanPrsReturnTime = 3;
 uint8_t erroTime, fanBit, fan1State = 0, fan2State = 0, fan3State = 0, fan4State = 0;
-int16_t test1Count = 0, test1Group = 0, test1CountArray[3] = {0, 0, 0};
+
 float displacement = 0, airPrs = 0, tmpt = 0, airPrsVolt = 0, setOutputValue = 0, outputValue = 0, power[5];
+float lastLocation = 0;
 float PT100SetTmpt = 40;
 float remainVolume = 0;
 float filmTmpt = 0; // 薄膜温度
@@ -92,6 +94,7 @@ void timer()
 		time200ms = 0; // 清除200ms定时标志
 		time50ms = 0;  // 清除50ms定时标志
 		UpdateUI();	   // 更新用户界面显示
+		TS009_Experiment();//自动采集
 
 		if (currentScreen == ParamCalibrID)
 		{

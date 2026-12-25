@@ -1,9 +1,10 @@
 #include "ScreenHeader.h"
-
+#include "TS009_Exeperiment.h"
 void NotifyText(uint16 screen_id, uint16 control_id, uint8 *str)
 {
     float value;
     value = atof((char *)str);
+    TS009Exp_NotifyText(screen_id, control_id, str);
     if (screen_id == BluetoothConfigID)
     {
         if (control_id == 3) // 更改蓝牙名称

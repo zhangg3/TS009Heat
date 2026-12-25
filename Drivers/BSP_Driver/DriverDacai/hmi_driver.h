@@ -54,6 +54,7 @@ void Record_SetOffset(uint16 screen_id, uint16 control_id, uint16 offset);
 void Record_Clear(uint16 screen_id, uint16 control_id);
 void Record_Delete(uint16 screen_id, uint16 control_id, uint16 row);
 void Write_quxian_Color(uint16 screen_id, uint16 control_id, float *dotx1, float *doty1, uint16 dot_cnt, LINE_Float_STRUCT *p);
+void Write_quxian_int16_auto_Color(uint16 screen_id, uint16 control_id, int16_t *dotx1, int16_t *doty1, uint16 dot_cnt, LINE_Float_STRUCT *p);
 void SetButtonValue(uint16 screen_id, uint16 control_id, uchar state);
 void AnimationPlayFrame(uint16 screen_id, uint16 control_id, uint8 frame_id);
 void Clear_quxian(uint16 screen_id, uint16 control_id);

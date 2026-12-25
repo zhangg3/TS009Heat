@@ -309,6 +309,84 @@ void Write_quxian_Color(uint16 screen_id, uint16 control_id,
     }
 }
 
+void Write_quxian_int16_auto_Color(uint16 screen_id, uint16 control_id,
+                                   int16_t *dotx1, int16_t *doty1,
+                                   uint16 dot_cnt, struct LINE_Float_STRUCT *p) // 注意dot_cnt为实际个数，而数组从0开始
+{
+    uint16 index, step;
+    float xPoint, yPoint;
+    float xRange, xDataRange, yRange, yDataRange;
+    float xMax, xMin, yMax, yMin;
+    uint16 pointCount;
+    float xPoints[105], yPoints[105];
+    uint16 xyPoints[210]; // combined array
+
+    if (dot_cnt == 0)
+        return;
+
+    if (dot_cnt > 0)
+    {
+        step = dot_cnt / 100 + 1;
+        index = 0;
+        while ((index * step) < dot_cnt)
+        {
+            xPoints[index] = dotx1[index * step];
+            yPoints[index] = doty1[index * step]; // curve cannot display negative part, shift up by 10000 to show negative numbers
+            index++;
+        }
+
+        pointCount = index - 1;
+
+        xMax = xPoints[0] + 0.01;
+        xMin = xPoints[0];
+        yMax = yPoints[0] + 0.01;
+        yMin = yPoints[0];
+
+        for (index = 0; index <= pointCount; index++)
+        {
+            if (xMax < xPoints[index])
+                xMax = xPoints[index];
+            if (xMin > xPoints[index])
+                xMin = xPoints[index];
+            if (yMax < yPoints[index])
+                yMax = yPoints[index];
+            if (yMin > yPoints[index])
+                yMin = yPoints[index];
+        }
+        p->max_X = xMax;
+        p->min_X = xMin;
+        p->max_Y = yMax;
+        p->min_Y = yMin;
+
+        xRange = p->QUXIAN_R_DOWN_X - p->QUXIAN_L_UP_X;
+        xDataRange = xMax - xMin;
+        yRange = p->QUXIAN_R_DOWN_Y - p->QUXIAN_L_UP_Y;
+        yDataRange = yMax - yMin;
+
+        for (index = 0; index <= pointCount; index++)
+        {
+            xPoint = 1.0 * xRange * (xPoints[index] - xMin) / (xDataRange) + p->QUXIAN_L_UP_X;
+            yPoint = p->QUXIAN_R_DOWN_Y - 1.0 * (yRange * (yPoints[index] - yMin) / (yDataRange));
+
+            if (yPoint < p->QUXIAN_L_UP_Y)
+                yPoint = p->QUXIAN_L_UP_Y;
+
+            xyPoints[2 * index] = (uint16)xPoint;
+            xyPoints[2 * index + 1] = (uint16)yPoint;
+        }
+
+        BEGIN_CMD();
+        TX_8(0xB1);
+        TX_8(0x10);
+        TX_16(screen_id);
+        TX_16(control_id);
+        TX_8(0x02);
+        TX_16(p->color);
+        TX_16N(xyPoints, (pointCount + 1) * 2);
+        END_CMD();
+    }
+}
+
 /*!
  *  \brief    设置按钮状态
  *  \param  screen_id 屏幕ID

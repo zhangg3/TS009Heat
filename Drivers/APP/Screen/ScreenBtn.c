@@ -8,11 +8,14 @@
 #include "myCommand.h"
 #include "TS009_Exeperiment.h"
 
-float test1Location[200], test1Tmpt[200], test1AirPrs[200];
-float test1LctArray[3][200], test1TmptArray[3][200], test1AirPrsArray[3][200]; // 0:等温实验，1:等容实验，2:等压实验
+// float test1Location[200], test1Tmpt[200], test1AirPrs[200];
+// float test1LctArray[3][200], test1TmptArray[3][200], test1AirPrsArray[3][200]; // 0:等温实验，1:等容实验，2:等压实验
+// int16_t volumeGroupArray[20][100],tmptGroupArray[20][100],airPrsGroupArray[20][100];//保存数组
+// uint8_t PT100HeatBtnState = 0, PT100CoolBtnState = 0;
+// uint8_t FanBtnState=0;
 uint8_t state_array[2] = {0, 1};
-uint8_t PT100HeatBtnState = 0, PT100CoolBtnState = 0;
-uint8_t FanBtnState=0;
+
+
 void NotifyButton(uint16 screen_id, uint16 control_id, uint8 state)
 {
   TS009_ExeperimentNotifyButton(screen_id, control_id, state);
