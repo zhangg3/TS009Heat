@@ -105,6 +105,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   delay_ms(500);
   FlashReadALL();  //读取flash数据
+  TS009TestSetAssignmentInit();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -116,7 +117,8 @@ int main(void)
     /* USER CODE BEGIN 3 */
 	  ProcessScreenMessage();     //处理液晶屏协议
 	  esp32_to_stm32_data_check();
-	  blueSendTmpt();
+	  //blueSendTmpt();
+    fastBlueSendData();
 	  timer();
 	  CP_esp32_to_stm32_data_check();
   }

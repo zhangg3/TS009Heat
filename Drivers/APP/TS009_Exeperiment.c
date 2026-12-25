@@ -1,6 +1,7 @@
 #include "TS009_Exeperiment.h"
 #include "math.h"
-
+#include "blueSendData.h"
+#include "ScreenHeader.h"
 LINE_Float_STRUCT Line1 =
     {
         .color = 0xbbbb,
@@ -149,29 +150,42 @@ void TS009_ExeperimentNotifyButton(uint16_t screen_id, uint16_t control_id, uint
     }
     else if (screen_id == BlueSendChooseID) // 蓝牙发送弹窗
     {
-        if (control_id == 3 && state == 1) // 发送全部组
+         /* 发送单组数据  */
+        if (control_id == 2 && state == 1)
         {
             if (ble_connect_state_esp32_return == 0)
             {
                 SetSubScreen(BluetoothNotOpenID);
                 return;
             }
-            Test1InitALL();
-            esp32State = ESP32_BLUE_SENDTEST1_STATE;
-            SetScreen(DataCurveID);
+            transferGroup = checkGroup; // 发送组为当前显示组
+            fastSendDataInit(&myFastTestSet[checkGroup]);
+
+            esp32State = ESP32_BLUE_TEST1_SIMPLE_STATE;
+            // SetScreen(SaveData_ScreenID);
             SetSubScreen(BluetoothTransferringID);
         }
-        else if (control_id == 2 && state == 1) // 发送当前组
+        /* 发送所有数据  */
+        if (control_id == 3 && state == 1)
         {
             if (ble_connect_state_esp32_return == 0)
             {
                 SetSubScreen(BluetoothNotOpenID);
                 return;
             }
-            Test1InitALL();
-            esp32State = ESP32_BLUE_TEST1_SIMPLE_STATE;
-            SetScreen(DataCurveID);
+            for (uint8_t i = 0; i < 20; i++)
+            {
+                fastSendDataInit(&myFastTestSet[i]);
+            }
+            transferGroup = 0;
+
+            esp32State = ESP32_BLUE_SENDTEST1_STATE;
+            // SetScreen(SaveData_ScreenID);
             SetSubScreen(BluetoothTransferringID);
+        }
+        if (control_id == 4 && state == 1)
+        {
+            SetScreen(lastScreen);
         }
     }
 }

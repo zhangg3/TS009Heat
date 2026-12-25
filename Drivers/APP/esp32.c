@@ -28,6 +28,7 @@ uint8_t ble_msg_send_state = 0;                                                 
 uint8_t ble_connect_state_esp32_return = 0;                                         // 0：蓝牙未打开 1：蓝牙未连接 2：蓝牙已连接
 uint8_t esp32State = 0;                                                             // 0的时候232通讯，1的时候蓝牙通讯
 
+AckStatus_t ackStatus = ACK_WAIT_RETURN; // 蓝牙快速传输应答
 // 清空数据
 void esp32_queue_reset(void)
 {
@@ -68,7 +69,9 @@ esp32_qsize esp32_queue_size()
 // 获取当前系统时间
 uint32_t get_current_time_ms(void)
 {
-   return 0;
+    //    return system_time;
+    __NOP();
+    return 0;
 }
 
 esp32_qsize esp32_queue_find_cmd(esp32_qdata *buffer, esp32_qsize buf_len)
@@ -269,27 +272,35 @@ void esp32_to_stm32_data_process(uint8_t *data, uint16_t data_len)
     }
     else if (data[data_len - 1] == 0x12) // 外部蓝牙传输到stm32数据
     {
-        if (memcmp(data, ble_msg_receive_ok, data_len) == 0) // 接收到的数据为OK
+        if ((data[0] == 0xEE) && (data[1] == 0xBE)) // 校验帧头
         {
-            ble_msg_send_state = 1;
+            if (data[2] == 0x5F)
+            {
+                ackStatus = data[5];
+            }
         }
-        else if (memcmp(data, ble_msg_receive_error, data_len) == 0) // 接收到的数据为ERROR
-        {
-            ble_msg_send_state = 2;
-        }
+        // if (memcmp(data, ble_msg_receive_ok, data_len) == 0) // 接收到的数据为OK
+        // {
+        //     ble_msg_send_state = 1;
+        // }
+        // else if (memcmp(data, ble_msg_receive_error, data_len) == 0) // 接收到的数据为ERROR
+        // {
+        //     ble_msg_send_state = 2;
+        // }
     }
     else if (data[data_len - 1] == 0x11) // rs232数据
     {
+    }
+    else if (data[data_len - 1] == 0x15) // rs232数据
+    {
+        //process_232_data(data, data_len);
     }
 }
 
 void esp32_to_stm32_data_check(void)
 {
 
-    // if (esp32State == ESP32_BLUE_STATE)
-        esp32_size = esp32_queue_find_cmd1(esp32_cmd_buffer, ESP32_CMD_MAX_SIZE);
-    // else
-        // esp32_size = esp32_queue_find_cmd(esp32_cmd_buffer, ESP32_CMD_MAX_SIZE);
+    esp32_size = esp32_queue_find_cmd1(esp32_cmd_buffer, ESP32_CMD_MAX_SIZE);
     if (esp32_size)
     {
         esp32_to_stm32_data_process(esp32_cmd_buffer, esp32_size);

@@ -19,6 +19,17 @@ typedef unsigned short esp32_qsize;
 
 typedef enum
 {
+    ACK_OK = 0x01,          // 成功收到
+    ACK_DUP = 0x00,         // 重复帧，已丢弃
+    ACK_BUF_FULL = 0x02,    // 缓冲区满，延时200ms重发
+    ACK_MP_TIMEOUT = 0x03,  // 小程序端超时 → 判定失败
+    ACK_WAIT_MP = 0x04,     // 已收到，等待小程序完成
+    ACK_MP_DONE = 0xFF,     // 小程序端成功完成接收
+    ACK_WAIT_RETURN = 0xDD, // 等待返回
+} AckStatus_t;
+
+typedef enum
+{
     esp32_stm32 = 0x10,
     esp32_rs232,
     esp32_ble,
@@ -56,6 +67,7 @@ typedef struct ESP32_QUEUE
     esp32_qsize esp32_data[ESP32_QUEUE_MAX_SIZE]; // 队列数据缓冲区
 } ESP32QUEUE;
 
+extern AckStatus_t ackStatus;
 extern ESP32QUEUE esp32_que;
 extern esp32_qsize esp32_cmd_pos; // 当前指令指针位置
 extern _Bool ble_state_flag;
